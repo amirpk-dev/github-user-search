@@ -114,6 +114,10 @@ body {
     font-size: 0.95rem;
 }
 
+.username::before {
+  content: "@";
+}   
+
 .username:hover {
     text-decoration: underline;
 }
@@ -122,6 +126,10 @@ body {
     margin-top: 5px;
     font-size: 0.9rem;
     color: #64748b;
+}
+
+.joined::before {
+    content: "Joined ";
 }
 
 .bio {
