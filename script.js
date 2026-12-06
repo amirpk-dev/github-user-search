@@ -1,6 +1,21 @@
 const searchBox = document.querySelector('.search input');
 const searchForm = document.querySelector('#search-form');
 
+const avatarElement = document.querySelector('.avatar');
+const nameElement = document.querySelector('.name');
+const usernameElement = document.querySelector('.username');
+const joinedElement = document.querySelector('.joined');
+const bioElement = document.querySelector('.bio');
+
+const reposElement = document.querySelector('.repo');
+const followersElement = document.querySelector('.followers');
+const followingElement = document.querySelector('.following');
+
+const locationElement = document.querySelector('.location');
+const companyElement = document.querySelector('.company');
+const blogElement = document.querySelector('.blog');
+const twitterElement = document.querySelector('.twitter');
+
 async function findUsername(username) {
     const response = await fetch(`https://api.github.com/users/${username}`);
 
@@ -9,6 +24,31 @@ async function findUsername(username) {
     }
 
     const data = await response.json();
+
+    const date = new Date(data.created_at);
+    const formattedDate = date.toLocaleDateString('en-US', {
+        month: 'short',
+        day: '2-digit',
+        year: 'numeric'
+    });
+
+    avatarElement.src = data.avatar_url;
+    nameElement.textContent = data.name || data.login;
+    usernameElement.textContent = data.login;
+    usernameElement.href = data.html_url;
+    joinedElement.textContent = formattedDate;
+    bioElement.textContent = data.bio
+
+    reposElement.textContent = data.public_repos;
+    followersElement.textContent = data.followers;
+    followingElement.textContent = data.following;
+
+    locationElement.textContent = data.location;
+    companyElement.textContent = data.company;
+    blogElement.textContent = data.blog;
+    blogElement.href = data.blog;
+    twitterElement.textContent = data.twitter_username;
+    twitterElement.href = `https://x.com/${data.twitter_username}`;
 }
 
 function searchUsername() {
