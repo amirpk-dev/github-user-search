@@ -51,12 +51,16 @@ async function findUsername(username) {
         followersElement.textContent = data.followers;
         followingElement.textContent = data.following;
 
-        locationElement.textContent = data.location;
-        companyElement.textContent = data.company;
+        locationElement.textContent = data.location || 'Not specified.';
+        companyElement.textContent = data.company || 'Not specified.';
+
+        blogElement.parentElement.parentElement.style.display = data.blog ? 'block' : 'none';
         blogElement.textContent = data.blog;
         blogElement.href = data.blog;
+
+        twitterElement.parentElement.parentElement.style.display = data.twitter_username ? 'block' : 'none';
         twitterElement.textContent = data.twitter_username;
-        twitterElement.href = `https://x.com/${data.twitter_username}`;
+        twitterElement.href = data.twitter_username;
 
         errorContainer.style.display = 'none';
         introContainer.style.display = 'none';
