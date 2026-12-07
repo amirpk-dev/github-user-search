@@ -1,6 +1,10 @@
 const searchBox = document.querySelector('.search input');
 const searchForm = document.querySelector('#search-form');
 
+const errorContainer = document.querySelector('.error');
+const profileContainer = document.querySelector('.profile');
+const introContainer = document.querySelector('.intro');
+
 const avatarElement = document.querySelector('.avatar');
 const nameElement = document.querySelector('.name');
 const usernameElement = document.querySelector('.username');
@@ -20,6 +24,9 @@ async function findUsername(username) {
     const response = await fetch(`https://api.github.com/users/${username}`);
 
     if (!response.ok) {
+        profileContainer.style.display = 'none';
+        introContainer.style.display = 'block';
+        errorContainer.style.display = 'block';
         return;
     }
 
@@ -49,6 +56,10 @@ async function findUsername(username) {
     blogElement.href = data.blog;
     twitterElement.textContent = data.twitter_username;
     twitterElement.href = `https://x.com/${data.twitter_username}`;
+
+    errorContainer.style.display = 'none';
+    introContainer.style.display = 'none';
+    profileContainer.style.display = 'block';
 }
 
 function searchUsername() {
