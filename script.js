@@ -21,45 +21,50 @@ const blogElement = document.querySelector('.blog');
 const twitterElement = document.querySelector('.twitter');
 
 async function findUsername(username) {
-    const response = await fetch(`https://api.github.com/users/${username}`);
+    try {
+        const response = await fetch(`https://api.github.com/users/${username}`);
 
-    if (!response.ok) {
-        profileContainer.style.display = 'none';
-        introContainer.style.display = 'block';
-        errorContainer.style.display = 'block';
-        return;
+        if (!response.ok) {
+            profileContainer.style.display = 'none';
+            introContainer.style.display = 'block';
+            errorContainer.style.display = 'block';
+            return;
+        }
+
+        const data = await response.json();
+
+        const date = new Date(data.created_at);
+        const formattedDate = date.toLocaleDateString('en-US', {
+            month: 'short',
+            day: '2-digit',
+            year: 'numeric'
+        });
+
+        avatarElement.src = data.avatar_url;
+        nameElement.textContent = data.name || data.login;
+        usernameElement.textContent = data.login;
+        usernameElement.href = data.html_url;
+        joinedElement.textContent = formattedDate;
+        bioElement.textContent = data.bio
+
+        reposElement.textContent = data.public_repos;
+        followersElement.textContent = data.followers;
+        followingElement.textContent = data.following;
+
+        locationElement.textContent = data.location;
+        companyElement.textContent = data.company;
+        blogElement.textContent = data.blog;
+        blogElement.href = data.blog;
+        twitterElement.textContent = data.twitter_username;
+        twitterElement.href = `https://x.com/${data.twitter_username}`;
+
+        errorContainer.style.display = 'none';
+        introContainer.style.display = 'none';
+        profileContainer.style.display = 'block';
+    } catch (error) {
+        console.error(error);
+        alert('Something went wrong!');
     }
-
-    const data = await response.json();
-
-    const date = new Date(data.created_at);
-    const formattedDate = date.toLocaleDateString('en-US', {
-        month: 'short',
-        day: '2-digit',
-        year: 'numeric'
-    });
-
-    avatarElement.src = data.avatar_url;
-    nameElement.textContent = data.name || data.login;
-    usernameElement.textContent = data.login;
-    usernameElement.href = data.html_url;
-    joinedElement.textContent = formattedDate;
-    bioElement.textContent = data.bio
-
-    reposElement.textContent = data.public_repos;
-    followersElement.textContent = data.followers;
-    followingElement.textContent = data.following;
-
-    locationElement.textContent = data.location;
-    companyElement.textContent = data.company;
-    blogElement.textContent = data.blog;
-    blogElement.href = data.blog;
-    twitterElement.textContent = data.twitter_username;
-    twitterElement.href = `https://x.com/${data.twitter_username}`;
-
-    errorContainer.style.display = 'none';
-    introContainer.style.display = 'none';
-    profileContainer.style.display = 'block';
 }
 
 function searchUsername() {
